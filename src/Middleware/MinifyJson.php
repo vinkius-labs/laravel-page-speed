@@ -15,10 +15,10 @@ class MinifyJson extends PageSpeed
     public function apply($buffer)
     {
         // Try to decode JSON
-        $data = json_decode($buffer, true);
+        $data = json_decode($buffer);
 
         // If it's not valid JSON, return original buffer
-        if (json_last_error() !== JSON_NO_ERROR) {
+        if (json_last_error() !== JSON_ERROR_NONE) {
             return $buffer;
         }
 
